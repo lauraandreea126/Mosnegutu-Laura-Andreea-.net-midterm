@@ -10,8 +10,7 @@ Pick one business rule (R1–R8). In which file did it live in the starter and i
 _(your answer here)_
 
 ## 2. Result instead of an exception
-Why is `Result` a better choice than an exception for "the room is occupied"? What happens in your code when an `Error` is returned?
-
+result is better because an occupied room is a normal business situation, not an unexpected error. the domain returns an error instead of throwing an exception. the handler checks the result and the endpoint converts the error into an http response.
 _(your answer here)_
 
 ## 3. Who knows about EF Core?
@@ -20,7 +19,28 @@ Which classes in your project know about EF Core and which do not? What do you g
 _(your answer here)_
 
 ## 4. The flow of a request
-Draw in text (ASCII arrows) the path of a `POST /api/rooms/{roomId}/bookings` request through your project, with the **real** names of files and classes, from the endpoint to the database.
+post /api/rooms/{roomid}/bookings
+        |
+        v
+[createbookingendpoint.cs]
+        |
+        v
+[createbookinghandler.cs]
+        |
+        v
+[roomrepository.cs]
+        |
+        v
+[room / booking domain]
+        |
+        v
+[iunitofwork]
+        |
+        v
+[dbcontext]
+        |
+        v
+sqlite database
 
 _(your answer here)_
 
@@ -30,6 +50,5 @@ Give a concrete example of code or an idea proposed by the AI that you corrected
 _(your answer here)_
 
 ## 6. If you had 30 more minutes
-What would you improve and what risk did you leave in the project?
-
+i would add more tests and verify all error cases. i would also improve the validation and check the database operations. the main risk left is that some edge cases may not be fully tested.
 _(your answer here)_
